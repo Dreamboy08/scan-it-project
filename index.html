@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCAN IT! | How QR Codes Work</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#dff5ff;--ink:#172536;--muted:#5b6b7b;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f7fb;color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,#10243a,#1769aa);color:white;text-align:center;padding:48px 18px}
+header .tag{display:inline-block;border:1px solid #ffffff88;border-radius:30px;padding:5px 13px;font-size:13px;letter-spacing:1px}
+h1{font-size:clamp(34px,7vw,58px);margin:12px 0 4px}
+header p{margin:6px auto;max-width:650px;color:#e6f5ff}
+nav{position:sticky;top:0;background:white;padding:12px;text-align:center;box-shadow:0 2px 8px #0001;z-index:2}
+nav a{color:#14558a;text-decoration:none;font-weight:bold;margin:0 10px;font-size:14px}
+main{max-width:960px;margin:24px auto;padding:0 16px}
+section{background:white;border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 5px 20px #18344d0c}
+h2{color:#14558a;margin-top:0}
+.lead{font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#edf7ff;border-radius:12px;padding:16px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;background:#1769aa;color:white;border-radius:50%;font-weight:bold}
+.qrparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.part{border-left:4px solid #27a4ce;background:#f5fbff;padding:12px 15px;border-radius:8px}
+.video{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#0b1c2b}
+.video iframe,.video img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e62117;border-radius:999px;padding:14px 22px;box-shadow:0 3px 14px #0006}
+.video button:hover{background:#c71910}
+.video .play-icon{font-size:20px;margin-right:8px}
+button{background:#1769aa;color:white;border:0;border-radius:10px;padding:11px 17px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#104e80}
+.option{display:block;border:1px solid #d7e3ec;border-radius:10px;padding:10px;margin:8px 0;cursor:pointer}
+.option input{margin-right:8px}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:14px}
+.small{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">COMPUTER EXHIBITION PROJECT</span>
+  <h1>SCAN IT!</h1>
+  <p class="lead">Discover the technology behind QR Codes</p>
+  <p>Scan • Learn • Watch • Play</p>
+</header>
+<nav>
+  <a href="#learn">LEARN</a><a href="#watch">WATCH</a><a href="#quiz">QUIZ</a>
+</nav>
+<main>
+<section id="learn">
+  <h2>1. What is a QR Code?</h2>
+  <p class="lead">QR means <b>Quick Response</b>. A QR code is a type of two-dimensional barcode that stores information using a pattern of small black and white squares.</p>
+  <p>Unlike a normal barcode, which stores information mainly across one direction, a QR code stores information across both directions. It can contain text, a website link, contact details and more.</p>
+  <h2>How does scanning work?</h2>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>Scan</h3><p>A phone camera captures the QR code as an image.</p></div>
+    <div class="step"><span class="num">2</span><h3>Find</h3><p>The phone looks for the large square finder patterns to understand the code's position.</p></div>
+    <div class="step"><span class="num">3</span><h3>Decode</h3><p>Software reads the tiny squares and converts the pattern into information.</p></div>
+    <div class="step"><span class="num">4</span><h3>Open</h3><p>The phone shows the text or offers to open the website or other linked content.</p></div>
+  </div>
+  <h2>Parts of a QR Code</h2>
+  <div class="qrparts">
+    <div class="part"><b>Finder patterns</b><br>Three large squares help the camera locate and orient the code.</div>
+    <div class="part"><b>Data modules</b><br>The small black and white squares that hold the encoded information.</div>
+    <div class="part"><b>Timing patterns</b><br>Alternating squares help the reader understand the grid.</div>
+    <div class="part"><b>Error correction</b><br>Extra information helps the code remain readable if part of it is damaged.</div>
+  </div>
+  <h2>Where do we use QR Codes?</h2>
+  <p>Digital payments • Restaurant menus • Event tickets • Product information • Website links • School activities</p>
+  <p class="small"><b>Remember:</b> A QR code usually stores information or a link. If it contains a website link, your phone uses the internet to open that website.</p>
+</section>
+<section id="watch">
+  <h2>2. Watch: How QR Codes Actually Work</h2>
+  <p>Watch this video to see how information is stored inside the black and white pattern.</p>
+  <div class="video" id="videoBox">
+    <img src="https://img.youtube.com/vi/w5ebcowAJD8/hqdefault.jpg" alt="Video thumbnail: How do QR codes actually work?">
+    <button type="button" onclick="playLearningVideo()"><span class="play-icon">▶</span> Play Video</button>
+  </div>
+  <p class="small">If the video does not load, <a href="https://www.youtube.com/watch?v=w5ebcowAJD8" target="_blank" rel="noopener">watch it on YouTube</a>.</p>
+</section>
+<section id="quiz">
+  <h2>3. Test Your Knowledge!</h2>
+  <p>Choose one answer for each question, then press Check My Score.</p>
+  <form id="quizForm">
+    <p><b>1. What does QR stand for?</b></p>
+    <label class="option"><input type="radio" name="q1" value="a"> Quick Response</label>
+    <label class="option"><input type="radio" name="q1" value="b"> Quality Reading</label>
+    <label class="option"><input type="radio" name="q1" value="c"> Quick Record</label>
+    <p><b>2. Which device is commonly used to scan a QR code?</b></p>
+    <label class="option"><input type="radio" name="q2" value="a"> Printer only</label>
+    <label class="option"><input type="radio" name="q2" value="b"> Smartphone camera</label>
+    <label class="option"><input type="radio" name="q2" value="c"> Keyboard</label>
+    <p><b>3. What do the three large corner squares help the scanner do?</b></p>
+    <label class="option"><input type="radio" name="q3" value="a"> Play music</label>
+    <label class="option"><input type="radio" name="q3" value="b"> Charge the phone</label>
+    <label class="option"><input type="radio" name="q3" value="c"> Find and orient the QR code</label>
+    <p><b>4. What can a QR code contain?</b></p>
+    <label class="option"><input type="radio" name="q4" value="a"> Text or a website link</label>
+    <label class="option"><input type="radio" name="q4" value="b"> Only photographs</label>
+    <label class="option"><input type="radio" name="q4" value="c"> Only phone numbers</label>
+    <p><b>5. Why can some QR codes still work when partly damaged?</b></p>
+    <label class="option"><input type="radio" name="q5" value="a"> The phone guesses everything</label>
+    <label class="option"><input type="radio" name="q5" value="b"> Error correction adds backup information</label>
+    <label class="option"><input type="radio" name="q5" value="c"> They do not contain data</label>
+    <button type="button" onclick="checkQuiz()">Check My Score</button>
+    <button type="reset" style="background:#536575;margin-left:6px" onclick="document.getElementById('result').textContent=''">Try Again</button>
+    <p id="result" aria-live="polite"></p>
+  </form>
+</section>
+<section>
+  <h2>One important safety tip</h2>
+  <p>Only scan QR codes from sources you trust. Before opening a link, check that the web address looks correct. A QR code can lead to an unsafe or fake website too.</p>
+</section>
+</main>
+<footer>Made for a school computer exhibition • SCAN IT! — Discover the technology behind QR Codes</footer>
+<script>
+function playLearningVideo(){
+ const box=document.getElementById("videoBox");
+ box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/w5ebcowAJD8?autoplay=1" title="How do QR codes actually work? - Veritasium" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+}
+function checkQuiz(){
+ const answers={q1:"a",q2:"b",q3:"c",q4:"a",q5:"b"};
+ let score=0,answered=0;
+ for(const q in answers){
+   const selected=document.querySelector('input[name="'+q+'"]:checked');
+   if(selected){answered++;if(selected.value===answers[q])score++;}
+ }
+ const result=document.getElementById("result");
+ if(answered<5){result.textContent="Please answer all 5 questions first. You have answered "+answered+" of 5.";}
+ else{result.textContent="Your score: "+score+" / 5. "+(score===5?"Excellent! You are a QR Code expert!":score>=3?"Good job! Keep learning!":"Nice try! Read the Learn section and try again.");}
+}
+</script>
+</body>
+</html>
