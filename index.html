@@ -98,7 +98,6 @@ nav a:hover {
 .card {
   padding: 23px;
   border-radius: 18px;
-  color: #252044;
   background: white;
   box-shadow: 0 5px 15px #d7c8ed;
   transition: 0.3s;
@@ -170,11 +169,11 @@ nav a:hover {
 
 .question {
   background: #f5f0ff;
+  border: 3px solid #e4d8fa;
   border-radius: 14px;
   padding: 18px;
   margin: 18px 0;
-  border: 3px solid transparent;
-  transition: background 0.3s, border 0.3s;
+  transition: 0.3s;
 }
 
 .question h3 {
@@ -192,34 +191,12 @@ nav a:hover {
   margin-right: 8px;
 }
 
-/* GREEN FOR CORRECT ANSWERS */
-.quiz .question.correct {
-  background: #dcfce7 !important;
-  border: 3px solid #16a34a !important;
-}
-
-/* RED FOR WRONG OR UNANSWERED QUESTIONS */
-.quiz .question.incorrect {
-  background: #fee2e2 !important;
-  border: 3px solid #dc2626 !important;
-}
-
 .feedback {
   display: block;
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
   font-weight: bold;
-}
-
-.feedback.right {
-  color: #166534;
-  background: #bbf7d0;
-}
-
-.feedback.wrong {
-  color: #991b1b;
-  background: #fecaca;
 }
 
 .quiz button {
@@ -263,10 +240,7 @@ footer {
 }
 
 @media(max-width:600px) {
-  header h1 {
-    font-size: 38px;
-  }
-
+  header h1 { font-size: 38px; }
   nav a {
     display: inline-block;
     margin: 5px 8px;
@@ -313,58 +287,32 @@ footer {
 
 <div class="card">
   <h3>1. What is a QR Code?</h3>
-  <p>
-    QR stands for Quick Response. It is a two-dimensional
-    barcode made of black and white squares.
-    It stores information that can be read using a camera
-    or QR scanner.
-  </p>
+  <p>QR stands for Quick Response. It is a two-dimensional barcode made of black and white squares. It stores information that can be read using a camera or QR scanner.</p>
 </div>
 
 <div class="card">
   <h3>2. Finder Patterns</h3>
-  <p>
-    These are the large square patterns usually found
-    in three corners of a QR code.
-    They help the scanner identify the position
-    and direction of the code.
-  </p>
+  <p>These are the large square patterns usually found in three corners of a QR code. They help the scanner identify the position and direction of the code.</p>
 </div>
 
 <div class="card">
   <h3>3. Data Modules</h3>
-  <p>
-    The small black and white squares store the encoded
-    information. Different arrangements represent
-    different data.
-  </p>
+  <p>The small black and white squares store the encoded information. Different arrangements represent different data.</p>
 </div>
 
 <div class="card">
   <h3>4. Timing Patterns</h3>
-  <p>
-    These alternating black and white patterns help
-    the scanner understand the arrangement and spacing
-    of the QR code.
-  </p>
+  <p>These alternating black and white patterns help the scanner understand the arrangement and spacing of the QR code.</p>
 </div>
 
 <div class="card">
   <h3>5. Error Correction</h3>
-  <p>
-    QR codes use error correction to recover some
-    information even if parts of the code are dirty
-    or damaged.
-  </p>
+  <p>QR codes use error correction to recover some information even if parts of the code are dirty or damaged.</p>
 </div>
 
 <div class="card">
   <h3>6. Real-Life Uses</h3>
-  <p>
-    QR codes are used for digital payments, restaurant
-    menus, website links, tickets, product details
-    and sharing contact information.
-  </p>
+  <p>QR codes are used for digital payments, restaurant menus, website links, tickets, product details and sharing contact information.</p>
 </div>
 
 </div>
@@ -381,17 +329,12 @@ footer {
 <section class="video-box" id="video">
   <h2 class="section-title">Video Learning</h2>
   <p>Watch a video to understand QR codes in a simple way!</p>
-  <a href="https://www.youtube.com/watch?v=w5ebcowAJD8"
-     target="_blank" rel="noopener">
-    Watch Video
-  </a>
+  <a href="https://www.youtube.com/watch?v=w5ebcowAJD8" target="_blank" rel="noopener">Watch Video</a>
 </section>
 
 <section class="quiz" id="quiz">
   <h2 class="section-title">QR Code Challenge!</h2>
-  <p style="text-align:center;">
-    Answer all 5 questions and check your knowledge.
-  </p>
+  <p style="text-align:center;">Answer all 5 questions and check your knowledge.</p>
 
   <div class="question">
     <h3>1. What does QR stand for?</h3>
@@ -443,10 +386,7 @@ footer {
 
 <section class="tip">
   <h2>Safety Tip!</h2>
-  <p>
-    Always check a QR code before opening its link.
-    Avoid scanning unknown or suspicious QR codes.
-  </p>
+  <p>Always check a QR code before opening its link. Avoid scanning unknown or suspicious QR codes.</p>
 </section>
 
 </div>
@@ -471,13 +411,13 @@ function checkQuiz() {
 
   let score = 0;
 
-  for (const question in answers) {
+  for (let question in answers) {
 
     const firstInput = document.querySelector(
       'input[name="' + question + '"]'
     );
 
-    const questionBox = firstInput.closest(".question");
+    const questionBox = firstInput.parentElement.parentElement;
 
     const selected = document.querySelector(
       'input[name="' + question + '"]:checked'
@@ -489,13 +429,11 @@ function checkQuiz() {
 
     const correctAnswer = correctInput.parentElement.textContent.trim();
 
-    // Clear old result
-    questionBox.classList.remove("correct", "incorrect");
-
     let feedback = questionBox.querySelector(".feedback");
 
     if (!feedback) {
       feedback = document.createElement("div");
+      feedback.className = "feedback";
       questionBox.appendChild(feedback);
     }
 
@@ -503,16 +441,32 @@ function checkQuiz() {
 
       score++;
 
-      questionBox.classList.add("correct");
+      // DIRECTLY APPLY GREEN COLOUR
+      questionBox.style.setProperty(
+        "background-color", "#bbf7d0", "important"
+      );
 
-      feedback.className = "feedback right";
+      questionBox.style.setProperty(
+        "border", "4px solid #16a34a", "important"
+      );
+
+      feedback.style.backgroundColor = "#86efac";
+      feedback.style.color = "#14532d";
       feedback.textContent = "✓ CORRECT! Well done!";
 
     } else {
 
-      questionBox.classList.add("incorrect");
+      // DIRECTLY APPLY RED COLOUR
+      questionBox.style.setProperty(
+        "background-color", "#fecaca", "important"
+      );
 
-      feedback.className = "feedback wrong";
+      questionBox.style.setProperty(
+        "border", "4px solid #dc2626", "important"
+      );
+
+      feedback.style.backgroundColor = "#fca5a5";
+      feedback.style.color = "#7f1d1d";
 
       if (!selected) {
         feedback.textContent =
@@ -522,6 +476,12 @@ function checkQuiz() {
           "✗ WRONG! Correct answer: " + correctAnswer;
       }
     }
+
+    feedback.style.display = "block";
+    feedback.style.padding = "12px";
+    feedback.style.marginTop = "12px";
+    feedback.style.borderRadius = "10px";
+    feedback.style.fontWeight = "bold";
   }
 
   let message;
@@ -548,7 +508,8 @@ function resetQuiz() {
 
   document.querySelectorAll(".quiz .question").forEach(function(question) {
 
-    question.classList.remove("correct", "incorrect");
+    question.style.removeProperty("background-color");
+    question.style.removeProperty("border");
 
     const feedback = question.querySelector(".feedback");
 
