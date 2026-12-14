@@ -174,6 +174,7 @@ nav a:hover {
   padding: 18px;
   margin: 18px 0;
   border: 3px solid transparent;
+  transition: background 0.3s, border 0.3s;
 }
 
 .question h3 {
@@ -191,19 +192,22 @@ nav a:hover {
   margin-right: 8px;
 }
 
-.question.correct {
-  border: 3px solid #16a34a;
-  background: #dcfce7;
+/* GREEN FOR CORRECT ANSWERS */
+.quiz .question.correct {
+  background: #dcfce7 !important;
+  border: 3px solid #16a34a !important;
 }
 
-.question.incorrect {
-  border: 3px solid #dc2626;
-  background: #fee2e2;
+/* RED FOR WRONG OR UNANSWERED QUESTIONS */
+.quiz .question.incorrect {
+  background: #fee2e2 !important;
+  border: 3px solid #dc2626 !important;
 }
 
 .feedback {
+  display: block;
   margin-top: 12px;
-  padding: 10px;
+  padding: 12px;
   border-radius: 10px;
   font-weight: bold;
 }
@@ -259,7 +263,10 @@ footer {
 }
 
 @media(max-width:600px) {
-  header h1 { font-size: 38px; }
+  header h1 {
+    font-size: 38px;
+  }
+
   nav a {
     display: inline-block;
     margin: 5px 8px;
@@ -364,7 +371,6 @@ footer {
 
 <section class="steps" id="steps">
   <h2>How Does a QR Code Work?</h2>
-
   <div class="step">Step 1: Open your phone camera or QR scanner.</div>
   <div class="step">Step 2: Point the camera towards the QR code.</div>
   <div class="step">Step 3: The scanner detects the QR code patterns.</div>
@@ -428,8 +434,8 @@ footer {
   </div>
 
   <div style="text-align:center;">
-    <button onclick="checkQuiz()">Submit Answers</button>
-    <button onclick="resetQuiz()">Try Again</button>
+    <button type="button" onclick="checkQuiz()">Submit Answers</button>
+    <button type="button" onclick="resetQuiz()">Try Again</button>
   </div>
 
   <div id="result" aria-live="polite"></div>
@@ -465,11 +471,7 @@ function checkQuiz() {
 
   let score = 0;
 
-  for (let question in answers) {
-
-    const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
-    );
+  for (const question in answers) {
 
     const firstInput = document.querySelector(
       'input[name="' + question + '"]'
@@ -477,15 +479,9 @@ function checkQuiz() {
 
     const questionBox = firstInput.closest(".question");
 
-    questionBox.classList.remove("correct", "incorrect");
-
-    let feedback = questionBox.querySelector(".feedback");
-
-    if (!feedback) {
-      feedback = document.createElement("div");
-      feedback.className = "feedback";
-      questionBox.appendChild(feedback);
-    }
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
 
     const correctInput = questionBox.querySelector(
       'input[value="' + answers[question] + '"]'
@@ -493,31 +489,42 @@ function checkQuiz() {
 
     const correctAnswer = correctInput.parentElement.textContent.trim();
 
-    if (!selected) {
+    // Clear old result
+    questionBox.classList.remove("correct", "incorrect");
 
-      questionBox.classList.add("incorrect");
-      feedback.className = "feedback wrong";
-      feedback.textContent =
-        "Not answered! Correct answer: " + correctAnswer;
+    let feedback = questionBox.querySelector(".feedback");
 
-    } else if (selected.value === answers[question]) {
+    if (!feedback) {
+      feedback = document.createElement("div");
+      questionBox.appendChild(feedback);
+    }
+
+    if (selected && selected.value === answers[question]) {
 
       score++;
 
       questionBox.classList.add("correct");
+
       feedback.className = "feedback right";
-      feedback.textContent = "Correct! Well done!";
+      feedback.textContent = "✓ CORRECT! Well done!";
 
     } else {
 
       questionBox.classList.add("incorrect");
+
       feedback.className = "feedback wrong";
-      feedback.textContent =
-        "Incorrect! Correct answer: " + correctAnswer;
+
+      if (!selected) {
+        feedback.textContent =
+          "Not answered! Correct answer: " + correctAnswer;
+      } else {
+        feedback.textContent =
+          "✗ WRONG! Correct answer: " + correctAnswer;
+      }
     }
   }
 
-  let message = "";
+  let message;
 
   if (score === 5) {
     message = "Excellent! You are a QR Code Expert!";
@@ -535,11 +542,12 @@ function resetQuiz() {
 
   document.querySelectorAll(
     '.quiz input[type="radio"]'
-  ).forEach(input => {
+  ).forEach(function(input) {
     input.checked = false;
   });
 
-  document.querySelectorAll(".question").forEach(question => {
+  document.querySelectorAll(".quiz .question").forEach(function(question) {
+
     question.classList.remove("correct", "incorrect");
 
     const feedback = question.querySelector(".feedback");
