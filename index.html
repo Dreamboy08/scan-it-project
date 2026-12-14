@@ -4,361 +4,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SCAN IT! - QR Code Exhibition</title>
+<title>SCAN IT! - QR Code Explorer</title>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: 'Trebuchet MS', Arial, sans-serif;
-  scroll-behavior: smooth;
 }
 
 body {
-  background: linear-gradient(135deg,#e0f2fe,#fce7f3,#ede9fe);
-  color: #21134d;
-}
-
-/* HEADER */
-header {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  color: white;
-  padding: 65px 20px;
-  background: linear-gradient(120deg,#0755d9,#7138e8,#e62dba,#ff5c85);
-}
-
-header:before {
-  content: "▦";
-  position: absolute;
-  font-size: 180px;
-  opacity: .12;
-  left: 4%;
-  top: -35px;
-}
-
-header:after {
-  content: "✦";
-  position: absolute;
-  font-size: 150px;
-  opacity: .2;
-  right: 7%;
-  bottom: -35px;
-}
-
-header h1 {
-  font-size: clamp(45px,8vw,85px);
-  font-weight: 1000;
-  text-shadow: 4px 5px 0 #341078;
-  letter-spacing: 4px;
-}
-
-header h1 span {
-  color: #ffe629;
-}
-
-header p {
-  font-size: 18px;
-  margin-top: 12px;
+  font-family: Arial, sans-serif;
+  background: #f5f0ff;
+  color: #252044;
   line-height: 1.6;
 }
 
-.tagline {
-  display: inline-block;
-  background: #ffe629;
-  color: #27105e;
-  padding: 13px 28px;
-  border-radius: 35px;
-  font-weight: bold;
-  margin-top: 22px;
+header {
+  background: linear-gradient(120deg, #6424db, #e33ba8, #ff8a38);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
 }
 
-/* NAVIGATION */
+header h1 {
+  font-size: 55px;
+  letter-spacing: 4px;
+}
+
+header p {
+  font-size: 19px;
+  margin: 10px;
+}
+
+.qr-icon {
+  font-size: 75px;
+  margin: 15px;
+}
+
 nav {
-  background: #24105a;
+  background: #32136e;
+  padding: 15px;
   text-align: center;
-  padding: 17px 8px;
   position: sticky;
   top: 0;
-  z-index: 100;
-  box-shadow: 0 5px 15px #777;
+  z-index: 10;
 }
 
 nav a {
   color: white;
   text-decoration: none;
+  margin: 0 13px;
   font-weight: bold;
-  padding: 10px 15px;
-  display: inline-block;
-  border-radius: 25px;
-  transition: .3s;
 }
 
 nav a:hover {
-  background: #e52cae;
+  color: #ffd166;
 }
 
-/* GENERAL SECTIONS */
 .container {
-  max-width: 1150px;
+  max-width: 1100px;
   margin: auto;
-  padding: 38px 18px;
+  padding: 30px 20px;
 }
 
 .section-title {
   text-align: center;
-  font-size: clamp(25px,4vw,36px);
-  color: #7025ce;
-  margin-bottom: 27px;
+  color: #6424db;
+  font-size: 32px;
+  margin-bottom: 25px;
 }
 
-.intro {
+.welcome {
   background: white;
-  border-radius: 25px;
-  padding: 32px;
+  padding: 30px;
+  border-radius: 20px;
   text-align: center;
-  line-height: 1.9;
-  box-shadow: 0 8px 20px #bca9e9;
-  border: 3px solid #c4b5fd;
+  box-shadow: 0 5px 18px #d7c8ed;
+  margin-bottom: 35px;
 }
 
-.intro h2 {
-  color: #9b22d5;
-  margin-bottom: 15px;
-  font-size: 30px;
+.welcome h2 {
+  color: #e33ba8;
+  margin-bottom: 10px;
 }
 
-.intro p {
-  font-size: 17px;
-}
-
-.pill {
-  display: inline-block;
-  padding: 9px 18px;
-  border-radius: 25px;
-  color: #fff;
-  background: linear-gradient(90deg,#7c3aed,#ec4899);
-  margin-top: 17px;
-  font-weight: bold;
-}
-
-/* LEARNING CARDS */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
 
 .card {
-  padding: 25px;
-  border-radius: 22px;
-  color: #24134f;
-  box-shadow: 0 7px 15px #aaa;
-  transition: .3s;
-  border: 2px solid white;
+  padding: 23px;
+  border-radius: 18px;
+  color: #252044;
+  background: white;
+  box-shadow: 0 5px 15px #d7c8ed;
+  transition: 0.3s;
+  border-top: 6px solid #8b5cf6;
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-7px);
 }
 
 .card h3 {
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-.card p {
-  line-height: 1.7;
-  font-size: 15px;
-}
-
-.card:nth-child(1) { background: #a5d8ff; }
-.card:nth-child(2) { background: #ffb6dc; }
-.card:nth-child(3) { background: #c4f59b; }
-.card:nth-child(4) { background: #ffd18b; }
-.card:nth-child(5) { background: #cbb6ff; }
-.card:nth-child(6) { background: #8ef0ed; }
-
-.big-info {
-  margin-top: 25px;
-  background: linear-gradient(110deg,#fce7f3,#ede9fe,#dbeafe);
-  border: 3px solid white;
-  border-radius: 22px;
-  padding: 28px;
-  line-height: 1.8;
-  box-shadow: 0 6px 15px #c4b5fd;
-}
-
-.big-info h3 {
-  color: #8b22d3;
+  color: #6424db;
   margin-bottom: 10px;
-  font-size: 23px;
 }
+
+.card:nth-child(2) { border-color: #ff6b9d; }
+.card:nth-child(3) { border-color: #ffad42; }
+.card:nth-child(4) { border-color: #22c99a; }
+.card:nth-child(5) { border-color: #3c9cff; }
+.card:nth-child(6) { border-color: #e879f9; }
 
 .steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 15px;
-  margin-top: 20px;
+  background: linear-gradient(120deg, #6424db, #a044e8);
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 35px;
+}
+
+.steps h2 {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .step {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-  border-bottom: 5px solid #a855f7;
-  line-height: 1.6;
+  background: #ffffff22;
+  padding: 13px;
+  border-radius: 12px;
+  margin: 10px 0;
 }
 
-.step strong {
-  display: block;
-  color: #7e22ce;
-  font-size: 19px;
-  margin-bottom: 8px;
-}
-
-/* VIDEO */
 .video-box {
-  background: linear-gradient(120deg,#24105a,#7433d7,#ed278c);
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
-  border-radius: 25px;
-  box-shadow: 0 8px 20px #bca9e9;
-}
-
-.video-box h2 {
-  font-size: 30px;
-}
-
-.video-box p {
-  margin: 18px auto;
-  max-width: 650px;
-  line-height: 1.8;
-}
-
-.video-button {
-  display: inline-block;
-  background: #ffe629;
-  color: #28105e;
-  padding: 15px 30px;
-  text-decoration: none;
-  border-radius: 35px;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.video-button:hover {
-  transform: scale(1.08);
   background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 20px;
+  margin-top: 35px;
+  box-shadow: 0 5px 15px #d7c8ed;
 }
 
-/* QUIZ */
+.video-box a {
+  display: inline-block;
+  background: #e33ba8;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
 .quiz {
   background: white;
-  border-radius: 25px;
-  padding: 30px;
-  box-shadow: 0 8px 20px #bca9e9;
-  border: 3px solid #e9d5ff;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 35px;
+  box-shadow: 0 5px 15px #d7c8ed;
 }
 
 .question {
-  background: linear-gradient(110deg,#fdf2f8,#eff6ff);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 20px;
-  line-height: 1.8;
+  background: #f5f0ff;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+  border: 3px solid transparent;
 }
 
 .question h3 {
-  color: #7426c8;
+  color: #6424db;
   margin-bottom: 10px;
 }
 
 .question label {
   display: block;
-  padding: 9px 12px;
-  margin: 7px 0;
-  background: white;
-  border-radius: 10px;
+  padding: 7px;
   cursor: pointer;
-  border: 1px solid #e9d5ff;
-}
-
-.question label:hover {
-  background: #f3e8ff;
 }
 
 .question input {
-  margin-right: 9px;
-  accent-color: #9333ea;
+  margin-right: 8px;
 }
 
-button {
-  background: linear-gradient(100deg,#7138e8,#e52cae);
+.question.correct {
+  border: 3px solid #16a34a;
+  background: #dcfce7;
+}
+
+.question.incorrect {
+  border: 3px solid #dc2626;
+  background: #fee2e2;
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.feedback.right {
+  color: #166534;
+  background: #bbf7d0;
+}
+
+.feedback.wrong {
+  color: #991b1b;
+  background: #fecaca;
+}
+
+.quiz button {
+  background: linear-gradient(120deg, #6424db, #e33ba8);
   color: white;
-  padding: 15px 30px;
   border: none;
-  border-radius: 30px;
-  font-size: 17px;
+  padding: 14px 25px;
+  border-radius: 25px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: .3s;
+  margin: 8px 5px 0 0;
 }
 
-button:hover {
-  transform: scale(1.05);
+.quiz button:hover {
+  opacity: 0.85;
 }
 
 #result {
-  margin-top: 22px;
   text-align: center;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: bold;
-  color: #7426c8;
-  line-height: 1.7;
+  color: #6424db;
+  margin-top: 20px;
 }
 
-/* SAFETY */
 .tip {
-  background: linear-gradient(110deg,#d9f99d,#a7f3d0,#a5f3fc);
-  border: 3px solid white;
-  border-radius: 22px;
-  padding: 30px;
-  line-height: 1.8;
-  box-shadow: 0 7px 18px #a5d6c7;
+  background: #fff0bd;
+  padding: 22px;
+  border-radius: 18px;
+  margin-top: 35px;
+  text-align: center;
 }
 
-.tip h2 {
-  color: #087b58;
-  margin-bottom: 12px;
-}
-
-/* FOOTER */
 footer {
-  background: linear-gradient(100deg,#24105a,#681bb1,#a21caf);
+  background: #32136e;
   color: white;
   text-align: center;
-  padding: 35px 15px;
-  line-height: 1.9;
-}
-
-footer h2 {
-  color: #ffe629;
-  font-size: 28px;
+  padding: 25px;
+  margin-top: 40px;
 }
 
 @media(max-width:600px) {
+  header h1 { font-size: 38px; }
   nav a {
-    padding: 8px;
-    font-size: 13px;
-  }
-
-  .intro, .quiz {
-    padding: 20px;
+    display: inline-block;
+    margin: 5px 8px;
   }
 }
 </style>
@@ -367,273 +271,185 @@ footer h2 {
 <body>
 
 <header>
-  <h1>SCAN <span>IT!</span></h1>
-  <p>Discover the Technology Behind QR Codes</p>
-  <p>Explore the science behind the little squares!</p>
-  <div class="tagline">SCAN • LEARN • EXPLORE • TEST YOUR KNOWLEDGE</div>
+  <div class="qr-icon">▦</div>
+  <h1>SCAN IT!</h1>
+  <p>Discover the Amazing World of QR Codes</p>
+  <p>Scan • Learn • Explore • Play</p>
 </header>
 
 <nav>
-  <a href="#home">HOME</a>
-  <a href="#learn">LEARN</a>
-  <a href="#process">HOW IT WORKS</a>
-  <a href="#video">VIDEO</a>
-  <a href="#quiz">QUIZ</a>
+  <a href="#home">Home</a>
+  <a href="#learn">Learn</a>
+  <a href="#steps">How It Works</a>
+  <a href="#video">Video</a>
+  <a href="#quiz">Quiz</a>
 </nav>
 
-<!-- HOME -->
-<div class="container" id="home">
-  <div class="intro">
-    <h2>Welcome to the QR World!</h2>
-    <p>
-      Have you ever scanned a QR code to make a payment,
-      open a website or view a restaurant menu?
-    </p>
-    <p>
-      QR codes are everywhere around us. But how can a
-      simple pattern of black and white squares store
-      information and share it with a smartphone?
-    </p>
-    <p>
-      Let's explore the amazing technology behind QR codes!
-    </p>
-    <div class="pill">Your Digital Discovery Starts Here!</div>
-  </div>
-</div>
-
-<!-- LEARNING -->
-<div class="container" id="learn">
-  <h2 class="section-title">How Does a QR Code Work?</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>01. What is a QR Code?</h3>
-      <p>
-        QR stands for Quick Response. It is a two-dimensional
-        barcode that stores information in a pattern of
-        black and white squares. It can store website links,
-        text and other data.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>02. Finder Patterns</h3>
-      <p>
-        The three large square patterns near the corners
-        help a scanner recognise the QR code, understand
-        its position and read it correctly.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>03. Data Modules</h3>
-      <p>
-        The small black and white squares are called
-        modules. Together, they represent the information
-        encoded inside the QR code.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>04. Timing Patterns</h3>
-      <p>
-        These alternating black and white patterns help
-        the scanner understand the arrangement and spacing
-        of the QR code's modules.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>05. Error Correction</h3>
-      <p>
-        QR codes use error correction to recover some
-        encoded information even if a part of the code
-        is dirty, damaged or covered.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>06. Real-Life Uses</h3>
-      <p>
-        QR codes are used in digital payments, restaurant
-        menus, event tickets, product information,
-        advertisements and website links.
-      </p>
-    </div>
-
-  </div>
-
-  <div class="big-info">
-    <h3>Did You Know?</h3>
-    <p>
-      QR codes were invented in 1994 by a Japanese company
-      called Denso Wave. They were first developed to help
-      track vehicle parts during manufacturing.
-    </p>
-  </div>
-</div>
-
-<!-- HOW IT WORKS -->
-<div class="container" id="process">
-  <h2 class="section-title">What Happens When You Scan?</h2>
-
-  <div class="steps">
-
-    <div class="step">
-      <strong>STEP 1</strong>
-      Open your smartphone camera or QR scanner.
-    </div>
-
-    <div class="step">
-      <strong>STEP 2</strong>
-      Point the camera towards the QR code.
-    </div>
-
-    <div class="step">
-      <strong>STEP 3</strong>
-      The scanner detects and reads the square pattern.
-    </div>
-
-    <div class="step">
-      <strong>STEP 4</strong>
-      The encoded information is decoded.
-    </div>
-
-    <div class="step">
-      <strong>STEP 5</strong>
-      Your phone displays the information or opens the link.
-    </div>
-
-  </div>
-
-  <div class="big-info">
-    <h3>Types of Information in QR Codes</h3>
-    <p>
-      A QR code can contain different kinds of information:
-    </p>
-    <ul style="padding-left:22px;">
-      <li>Website addresses and links</li>
-      <li>Plain text and contact details</li>
-      <li>Wi-Fi connection information</li>
-      <li>Payment information</li>
-      <li>Event and ticket details</li>
-    </ul>
-  </div>
-
-  <div class="big-info">
-    <h3>Why Are QR Codes Useful?</h3>
-    <p>
-      QR codes make sharing information quick and easy.
-      They can store more information than traditional
-      one-dimensional barcodes and can be scanned from
-      different directions.
-    </p>
-    <p>
-      They also save time, reduce manual typing and make
-      everyday activities more convenient.
-    </p>
-  </div>
-</div>
-
-<!-- VIDEO -->
-<div class="container" id="video">
-  <h2 class="section-title">Video Learning Zone</h2>
-
-  <div class="video-box">
-    <h2>Watch and Understand!</h2>
-    <p>
-      Ready to see QR technology in action?
-      Watch this learning video to understand how QR
-      codes work in a simple and interesting way.
-    </p>
-
-    <a class="video-button"
-       href="https://www.youtube.com/watch?v=w5ebcowAJD8"
-       target="_blank" rel="noopener">
-       ▶ WATCH VIDEO
-    </a>
-  </div>
-</div>
-
-<!-- QUIZ -->
-<div class="container" id="quiz">
-  <h2 class="section-title">Test Your Knowledge!</h2>
-
-  <div class="quiz">
-
-    <p style="text-align:center;margin-bottom:22px;">
-      Answer all five questions and check your score!
-    </p>
-
-    <div class="question">
-      <h3>1. What does QR stand for?</h3>
-      <label><input type="radio" name="q1" value="a"> Quick Response</label>
-      <label><input type="radio" name="q1" value="b"> Quality Reading</label>
-      <label><input type="radio" name="q1" value="c"> Quick Record</label>
-      <label><input type="radio" name="q1" value="d"> Question Reader</label>
-    </div>
-
-    <div class="question">
-      <h3>2. In which year were QR codes invented?</h3>
-      <label><input type="radio" name="q2" value="a"> 1985</label>
-      <label><input type="radio" name="q2" value="b"> 1994</label>
-      <label><input type="radio" name="q2" value="c"> 2005</label>
-      <label><input type="radio" name="q2" value="d"> 2010</label>
-    </div>
-
-    <div class="question">
-      <h3>3. What helps a scanner identify the position of a QR code?</h3>
-      <label><input type="radio" name="q3" value="a"> Data modules</label>
-      <label><input type="radio" name="q3" value="b"> Timing patterns</label>
-      <label><input type="radio" name="q3" value="c"> Finder patterns</label>
-      <label><input type="radio" name="q3" value="d"> Colour patterns</label>
-    </div>
-
-    <div class="question">
-      <h3>4. What is the main purpose of error correction?</h3>
-      <label><input type="radio" name="q4" value="a"> To add colours</label>
-      <label><input type="radio" name="q4" value="b"> To make scanning slower</label>
-      <label><input type="radio" name="q4" value="c"> To increase screen brightness</label>
-      <label><input type="radio" name="q4" value="d"> To recover some data if part of the code is damaged</label>
-    </div>
-
-    <div class="question">
-      <h3>5. Which of these is a common use of QR codes?</h3>
-      <label><input type="radio" name="q5" value="a"> Digital payments</label>
-      <label><input type="radio" name="q5" value="b"> Cooking food</label>
-      <label><input type="radio" name="q5" value="c"> Charging a battery</label>
-      <label><input type="radio" name="q5" value="d"> Increasing internet speed</label>
-    </div>
-
-    <div style="text-align:center;">
-      <button onclick="checkQuiz()">SUBMIT MY ANSWERS</button>
-      <p id="result"></p>
-    </div>
-
-  </div>
-</div>
-
-<!-- SAFETY -->
 <div class="container">
-  <h2 class="section-title">Stay QR Smart!</h2>
 
-  <div class="tip">
-    <h2>QR Code Safety Tip</h2>
-    <p>
-      QR codes are useful, but always be careful before
-      opening a link. Check the website address and avoid
-      scanning suspicious QR codes from unknown sources.
-    </p>
-  </div>
+<section class="welcome" id="home">
+  <h2>Welcome to SCAN IT!</h2>
+  <p>
+    Have you ever scanned a QR code using your phone?
+    QR codes are everywhere around us — in shops, restaurants,
+    tickets, advertisements and digital payments.
+  </p>
+  <p>
+    Explore this website to understand how QR codes work
+    and test your knowledge with our fun quiz!
+  </p>
+</section>
+
+<h2 class="section-title" id="learn">Explore QR Codes</h2>
+
+<div class="cards">
+
+<div class="card">
+  <h3>1. What is a QR Code?</h3>
+  <p>
+    QR stands for Quick Response. It is a two-dimensional
+    barcode made of black and white squares.
+    It stores information that can be read using a camera
+    or QR scanner.
+  </p>
 </div>
 
-<!-- FOOTER -->
+<div class="card">
+  <h3>2. Finder Patterns</h3>
+  <p>
+    These are the large square patterns usually found
+    in three corners of a QR code.
+    They help the scanner identify the position
+    and direction of the code.
+  </p>
+</div>
+
+<div class="card">
+  <h3>3. Data Modules</h3>
+  <p>
+    The small black and white squares store the encoded
+    information. Different arrangements represent
+    different data.
+  </p>
+</div>
+
+<div class="card">
+  <h3>4. Timing Patterns</h3>
+  <p>
+    These alternating black and white patterns help
+    the scanner understand the arrangement and spacing
+    of the QR code.
+  </p>
+</div>
+
+<div class="card">
+  <h3>5. Error Correction</h3>
+  <p>
+    QR codes use error correction to recover some
+    information even if parts of the code are dirty
+    or damaged.
+  </p>
+</div>
+
+<div class="card">
+  <h3>6. Real-Life Uses</h3>
+  <p>
+    QR codes are used for digital payments, restaurant
+    menus, website links, tickets, product details
+    and sharing contact information.
+  </p>
+</div>
+
+</div>
+
+<section class="steps" id="steps">
+  <h2>How Does a QR Code Work?</h2>
+
+  <div class="step">Step 1: Open your phone camera or QR scanner.</div>
+  <div class="step">Step 2: Point the camera towards the QR code.</div>
+  <div class="step">Step 3: The scanner detects the QR code patterns.</div>
+  <div class="step">Step 4: The information is decoded.</div>
+  <div class="step">Step 5: Your phone displays the information or opens a link.</div>
+</section>
+
+<section class="video-box" id="video">
+  <h2 class="section-title">Video Learning</h2>
+  <p>Watch a video to understand QR codes in a simple way!</p>
+  <a href="https://www.youtube.com/watch?v=w5ebcowAJD8"
+     target="_blank" rel="noopener">
+    Watch Video
+  </a>
+</section>
+
+<section class="quiz" id="quiz">
+  <h2 class="section-title">QR Code Challenge!</h2>
+  <p style="text-align:center;">
+    Answer all 5 questions and check your knowledge.
+  </p>
+
+  <div class="question">
+    <h3>1. What does QR stand for?</h3>
+    <label><input type="radio" name="q1" value="a"> Quick Response</label>
+    <label><input type="radio" name="q1" value="b"> Quality Reading</label>
+    <label><input type="radio" name="q1" value="c"> Quick Record</label>
+    <label><input type="radio" name="q1" value="d"> Question Reader</label>
+  </div>
+
+  <div class="question">
+    <h3>2. In which year was the QR code invented?</h3>
+    <label><input type="radio" name="q2" value="a"> 1985</label>
+    <label><input type="radio" name="q2" value="b"> 1994</label>
+    <label><input type="radio" name="q2" value="c"> 2005</label>
+    <label><input type="radio" name="q2" value="d"> 2010</label>
+  </div>
+
+  <div class="question">
+    <h3>3. What is the purpose of finder patterns?</h3>
+    <label><input type="radio" name="q3" value="a"> Store music</label>
+    <label><input type="radio" name="q3" value="b"> Change colours</label>
+    <label><input type="radio" name="q3" value="c"> Identify position</label>
+    <label><input type="radio" name="q3" value="d"> Increase brightness</label>
+  </div>
+
+  <div class="question">
+    <h3>4. What does error correction help a QR code do?</h3>
+    <label><input type="radio" name="q4" value="a"> Play videos</label>
+    <label><input type="radio" name="q4" value="b"> Change its shape</label>
+    <label><input type="radio" name="q4" value="c"> Increase phone speed</label>
+    <label><input type="radio" name="q4" value="d"> Recover some damaged information</label>
+  </div>
+
+  <div class="question">
+    <h3>5. Which is a common use of QR codes?</h3>
+    <label><input type="radio" name="q5" value="a"> Digital payments</label>
+    <label><input type="radio" name="q5" value="b"> Cooking food</label>
+    <label><input type="radio" name="q5" value="c"> Charging a phone</label>
+    <label><input type="radio" name="q5" value="d"> Printing paper</label>
+  </div>
+
+  <div style="text-align:center;">
+    <button onclick="checkQuiz()">Submit Answers</button>
+    <button onclick="resetQuiz()">Try Again</button>
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section class="tip">
+  <h2>Safety Tip!</h2>
+  <p>
+    Always check a QR code before opening its link.
+    Avoid scanning unknown or suspicious QR codes.
+  </p>
+</section>
+
+</div>
+
 <footer>
-  <h2>THANK YOU FOR VISITING!</h2>
-  <p>SCAN IT! - Discover the Technology Behind QR Codes</p>
-  <p>Scan • Learn • Explore • Discover</p>
-  <p>Learn Something New Every Time You Scan!</p>
+  <h2>SCAN IT!</h2>
+  <p>Scan • Learn • Explore</p>
+  <p>Created for our School Exhibition</p>
+  <p>Thank you for visiting!</p>
 </footer>
 
 <script>
@@ -648,7 +464,6 @@ function checkQuiz() {
   };
 
   let score = 0;
-  let attempted = 0;
 
   for (let question in answers) {
 
@@ -656,35 +471,85 @@ function checkQuiz() {
       'input[name="' + question + '"]:checked'
     );
 
-    if (selected) {
-      attempted++;
+    const firstInput = document.querySelector(
+      'input[name="' + question + '"]'
+    );
 
-      if (selected.value === answers[question]) {
-        score++;
-      }
+    const questionBox = firstInput.closest(".question");
+
+    questionBox.classList.remove("correct", "incorrect");
+
+    let feedback = questionBox.querySelector(".feedback");
+
+    if (!feedback) {
+      feedback = document.createElement("div");
+      feedback.className = "feedback";
+      questionBox.appendChild(feedback);
     }
-  }
 
-  const result = document.getElementById("result");
+    const correctInput = questionBox.querySelector(
+      'input[value="' + answers[question] + '"]'
+    );
 
-  if (attempted < 5) {
-    result.innerHTML =
-      "Please answer all 5 questions first!";
-    return;
+    const correctAnswer = correctInput.parentElement.textContent.trim();
+
+    if (!selected) {
+
+      questionBox.classList.add("incorrect");
+      feedback.className = "feedback wrong";
+      feedback.textContent =
+        "Not answered! Correct answer: " + correctAnswer;
+
+    } else if (selected.value === answers[question]) {
+
+      score++;
+
+      questionBox.classList.add("correct");
+      feedback.className = "feedback right";
+      feedback.textContent = "Correct! Well done!";
+
+    } else {
+
+      questionBox.classList.add("incorrect");
+      feedback.className = "feedback wrong";
+      feedback.textContent =
+        "Incorrect! Correct answer: " + correctAnswer;
+    }
   }
 
   let message = "";
 
   if (score === 5) {
-    message = "Perfect! You are a QR Code Expert!";
+    message = "Excellent! You are a QR Code Expert!";
   } else if (score >= 3) {
-    message = "Great job! Keep exploring!";
+    message = "Great job! Keep learning!";
   } else {
-    message = "Good try! Learn more and try again!";
+    message = "Good try! Learn and try again!";
   }
 
-  result.innerHTML =
+  document.getElementById("result").innerHTML =
     "YOUR SCORE: " + score + " / 5<br>" + message;
+}
+
+function resetQuiz() {
+
+  document.querySelectorAll(
+    '.quiz input[type="radio"]'
+  ).forEach(input => {
+    input.checked = false;
+  });
+
+  document.querySelectorAll(".question").forEach(question => {
+    question.classList.remove("correct", "incorrect");
+
+    const feedback = question.querySelector(".feedback");
+
+    if (feedback) {
+      feedback.remove();
+    }
+  });
+
+  document.getElementById("result").textContent = "";
 }
 </script>
 
